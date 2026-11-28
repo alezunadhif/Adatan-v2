@@ -278,3 +278,4 @@ alarm sesungguhnya hanya bisa diverifikasi di perangkat.
   `flutter_local_notifications` 23; default `compileSdk` Flutter masih 36.
 - **Jangan menghapus `res/raw/keep.xml`** — lihat bagian Notifikasi di atas.
 - **Tanggal dan angka tabular.** Semua readout memakai `FontFeature.tabularFigures()`.
+

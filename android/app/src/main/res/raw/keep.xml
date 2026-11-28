@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keeps the notification status-bar icon in shrunk builds.
+
+  A release app build turns on R8 and resource shrinking, and
+  flutter_local_notifications names its icon only from Dart
+  ('@drawable/ic_stat_adatan'), so nothing in the manifest, an XML resource or
+  Java/Kotlin refers to it. The resource shrinker therefore reports
+  "drawable:ic_stat_adatan ... is not reachable" and deletes it; the plugin then
+  throws PlatformException(invalid_icon) from initialize(), which used to leave
+  the app with no channel and no scheduled reminder at all, silently. Debug
+  builds do not shrink, which is why the failure only showed up in release.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_adatan" />

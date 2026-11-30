@@ -5,5 +5,5 @@
       unescaped ' would terminate the string literal early and AAPT2 would fail
       the build with "Error: not well-formed (invalid token)".
     -->
-    <string name="app_name">\'Adatan</string>
+    <string name="app_name">\'Adatan v2</string>
 </resources>

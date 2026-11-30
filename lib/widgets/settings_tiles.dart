@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/constants/accountability_quotes.dart';
 import '../core/formatting.dart';
 import '../core/theme/app_theme.dart';
 
@@ -158,59 +157,6 @@ class SettingsValue extends StatelessWidget {
       fontWeight: FontWeight.w700,
     );
     return Text(text, style: tabular ? AppTheme.tabular(style) : style);
-  }
-}
-
-/// Informational note under the Notifikasi section.
-///
-/// One UI suspends alarms for battery-optimised apps ("Sleeping apps"), which
-/// makes a correctly scheduled reminder look broken. No plugin can request the
-/// exemption itself, so the user is pointed at the exact setting instead.
-class NotificationBatteryNote extends StatelessWidget {
-  const NotificationBatteryNote({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = AppTheme.textTheme;
-    return Padding(
-      padding: const EdgeInsets.all(AppTheme.spaceMd),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          const Icon(
-            Icons.battery_alert,
-            size: 16,
-            color: AppTheme.tertiary,
-          ),
-          const SizedBox(width: AppTheme.spaceSm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  NotificationCopy.oneUiBatteryTitle,
-                  style: textTheme.titleSmall!.copyWith(
-                    color: AppTheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  NotificationCopy.oneUiBatteryBody,
-                  style: textTheme.labelSmall!.copyWith(
-                    color: AppTheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w400,
-                    fontSize: 10.5,
-                    height: 1.45,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 

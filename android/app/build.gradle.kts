@@ -22,8 +22,11 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.flutter_application_adatan"
+        // 'Adatan v2 ships under its own application id so it installs beside
+        // v1 instead of replacing it. The Kotlin namespace above is
+        // deliberately unchanged: MainActivity.kt keeps its package, so the
+        // manifest's ".MainActivity" still resolves.
+        applicationId = "com.alezunadhif.adatan_v2"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

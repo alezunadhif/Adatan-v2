@@ -58,8 +58,10 @@ Tiga pertanyaan yang dijawab dalam hitungan detik:
 ### History - riwayat & konsistensi
 
 - Tiga kartu ringkasan bulan: **Current Streak**, **Konsistensi**, **Hari Aktif**.
-- **Heatmap** urutan Senin-pertama, satu titik status per hari (emerald ≥ 80%, amber 40–79%,
-  merah redup < 40%). Sel hari depan inert; menekan sel memilih hari itu dan membuka Today.
+- **Heatmap** urutan Senin-pertama, satu titik status per hari: **hijau** `#059669`
+  (80–100%), **kuning** `#D97706` (40–79%), **abu** `#94A3B8` (< 40%, netral — bukan
+  alarm merah). Hari tanpa habit terjadwal dan hari setelah hari ini tidak menampilkan
+  titik sama sekali. Sel hari depan inert; menekan sel memilih hari itu dan membuka Today.
 - **Insight titik rawan**: agregasi SQLite per hari dalam seminggu — `Titik Rawan: Hari
   Jumat memiliki tingkat konsistensi terendah (54%).` atau `Konsistensi merata di semua
   hari.` bila datanya belum cukup.
@@ -68,8 +70,8 @@ Tiga pertanyaan yang dijawab dalam hitungan detik:
 
 ### Settings
 
-Target & countdown utama, Jam Evaluasi Malam, **Tes Notifikasi Sekarang**, status izin
-notifikasi, jumlah habit, lokasi database SQLite, dan reset data.
+Target & countdown utama, Jam Evaluasi Malam, status izin notifikasi, jumlah habit,
+lokasi database SQLite, dan reset data.
 
 **Kelola Daftar Habit** membuka `ManageHabitsScreen`: sunting definisi, **jeda** habit
 (sakelar aktif — riwayat tetap utuh, hanya hilang dari checklist harian), atau hapus
@@ -108,8 +110,6 @@ Perilaku penting:
   `android/app/src/main/res/raw/keep.xml`; tanpa itu resource shrinker menghapusnya di
   build release dan `initialize()` melempar `invalid_icon`. Ada fallback ke
   `@mipmap/ic_launcher`.
-- **One UI** bisa menangguhkan alarm aplikasi yang di-battery-optimize; ada catatan
-  informasinya di Settings.
 - Platform selain Android memakai `NoopNotificationService`.
 
 ## Arsitektur & tumpukan
@@ -205,7 +205,7 @@ lib/
     month_export_row.dart          export CSV bulanan
     recovery_switch.dart           pil Recovery Mode di app bar
     settings_body.dart             isi halaman Settings
-    settings_tiles.dart            SettingsSection/SettingsRow/NotificationBatteryNote
+    settings_tiles.dart            SettingsSection/SettingsRow/SettingsValue
     backup_restore_sheet.dart      dialog sandi export + sheet import
 test/                              7 berkas
 android/                           manifest, res/raw/keep.xml, gradle pin
@@ -251,6 +251,12 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
 APK hasil build ada di `build/app/outputs/flutter-apk/`.
+
+`'Adatan v2` memakai `applicationId` sendiri — `com.alezunadhif.adatan_v2` — dengan
+label launcher `'Adatan v2`, sehingga bisa dipasang **berdampingan** dengan v1
+(`com.example.flutter_application_adatan`) tanpa saling menimpa. Konsekuensinya data v2
+berada di direktori aplikasi yang berbeda dari v1; `namespace` Kotlin sengaja tidak
+diubah agar `MainActivity.kt` tetap valid.
 
 ## Pengujian
 

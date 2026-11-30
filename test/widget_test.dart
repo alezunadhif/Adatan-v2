@@ -41,9 +41,6 @@ class _DegradedAlarmsService implements NotificationService {
 
   @override
   Future<bool> isScheduled(int id) async => false;
-
-  @override
-  Future<bool> sendTestNotification() async => false;
 }
 
 /// Loads the bundled Plus Jakarta Sans files.
@@ -417,12 +414,6 @@ void main() {
       isFalse,
       reason: 'the status row must not truncate the delivery mode',
     );
-    await tester.scrollUntilVisible(
-      find.text('Baterai Samsung (One UI)'),
-      200,
-      scrollable: scrollable,
-    );
-    expect(find.text('Baterai Samsung (One UI)'), findsOneWidget);
     // A RenderFlex overflow would have been recorded as an exception.
     expect(tester.takeException(), isNull);
   });

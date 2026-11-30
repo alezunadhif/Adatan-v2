@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../core/constants/accountability_quotes.dart';
 import '../core/services/export_service.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/habit_provider.dart';
@@ -43,7 +42,6 @@ class SettingsScreen extends ConsumerWidget {
                 .setRecovery(view.day, !view.recoveryActive);
           },
           onPickEveningTime: () => _pickEveningTime(context, ref),
-          onSendTestNotification: () => _sendTestNotification(context, ref),
           onExportPlainJson: () => _exportPlainJson(context, ref),
           onExportEncrypted: () => _exportEncrypted(context, ref),
           onImportBackup: () => _importBackup(context, ref),
@@ -87,38 +85,6 @@ class SettingsScreen extends ConsumerWidget {
     ref
         .read(settingsProvider.notifier)
         .setEveningReminderTime(picked.hour, picked.minute);
-  }
-
-  Future<void> _sendTestNotification(
-    BuildContext context,
-    WidgetRef ref,
-  ) async {
-    final service = ref.read(notificationServiceProvider);
-    // Re-ask first: the permission can have been revoked since startup, and a
-    // silent no-op would look like a broken test.
-    final status = await service.initialize();
-    final sent = await service.sendTestNotification();
-    if (!context.mounted) return;
-    if (!sent) {
-      _say(
-        context,
-        'Tidak ada yang dikirim. Cek izin notifikasi di pengaturan sistem.',
-      );
-      return;
-    }
-    final mode = status.remindersExact
-        ? NotificationCopy.scheduleModeExact
-        : NotificationCopy.scheduleModeInexact;
-    _say(
-      context,
-      status.allGranted
-          ? 'Dikirim: 1 instan + 1 dalam 3 detik ($mode). '
-                'Cek notifikasi sekarang.'
-          : 'Dikirim, tapi izin belum lengkap '
-                '(notifikasi: ${status.notificationsGranted ? 'ok' : 'diblokir'}, '
-                'alarm tepat: ${status.exactAlarmsGranted ? 'ok' : 'ditolak'}, '
-                'pengingat: $mode).',
-    );
   }
 
   Future<void> _exportPlainJson(BuildContext context, WidgetRef ref) async {

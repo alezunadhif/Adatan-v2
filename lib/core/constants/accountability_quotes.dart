@@ -58,13 +58,6 @@ abstract final class NotificationCopy {
 
   static const String evaluationTitle = "Evaluasi Harian • 'Adatan";
 
-  // ------------------------------------------------------------ self-check
-  static const String testTitle = "Tes Notifikasi • 'Adatan";
-  static const String testBodyImmediate =
-      'Popup, suara, dan getar berjalan normal. (instan)';
-  static const String testBodyDelayed =
-      'Notifikasi terjadwal juga berjalan. (delay 3 detik)';
-
   // --------------------------------------------------------- delivery mode
   /// Wording for the exact-alarm permission being granted.
   static const String scheduleModeExact = 'tepat waktu';
@@ -72,16 +65,4 @@ abstract final class NotificationCopy {
   /// Wording for the degraded state: Android refused `SCHEDULE_EXACT_ALARM`,
   /// so reminders still fire but can be late.
   static const String scheduleModeInexact = 'tidak tepat (bisa telat)';
-
-  // -------------------------------------------- Samsung One UI battery note
-  static const String oneUiBatteryTitle = 'Baterai Samsung (One UI)';
-
-  /// Cheap, no-plugin pointer to the One UI setting that kills background
-  /// alarms on battery-optimised apps, which is the number one reason a
-  /// scheduled reminder never shows up on a Galaxy device.
-  static const String oneUiBatteryBody =
-      'One UI mematikan alarm aplikasi yang masuk daftar "Aplikasi tidur". '
-      'Kalau pengingat meleset: Pengaturan → Baterai → Batas penggunaan latar '
-      'belakang → keluarkan \'Adatan dari "Aplikasi tidur" dan "Aplikasi yang '
-      'dibatasi", lalu pada Baterai → \'Adatan pilih "Tidak dibatasi".';
 }

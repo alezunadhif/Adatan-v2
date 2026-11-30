@@ -61,12 +61,6 @@ abstract class NotificationService {
 
   /// Whether a reminder is currently scheduled for [id].
   Future<bool> isScheduled(int id);
-
-  /// Fires a one-off pair so the user can verify on a real device that the
-  /// popup, sound and vibration work: one immediately through `show()`, and one
-  /// three seconds out through the same `zonedSchedule()` path the real
-  /// reminders use. Returns false when nothing could be dispatched.
-  Future<bool> sendTestNotification();
 }
 
 /// No-op implementation used in tests and on platforms without the plugin.
@@ -89,9 +83,6 @@ class NoopNotificationService implements NotificationService {
 
   @override
   Future<bool> isScheduled(int id) async => false;
-
-  @override
-  Future<bool> sendTestNotification() async => false;
 }
 
 /// Real implementation backed by `flutter_local_notifications`.
@@ -376,48 +367,6 @@ class FlutterLocalNotificationService implements NotificationService {
     return pending.any((request) => request.id == id);
   }
 
-  @override
-  Future<bool> sendTestNotification() async {
-    if (!_initialised) return false;
-
-    // The immediate one fires and disappears; only the delayed one stays
-    // pending, so that id is what tells us a check is already in flight.
-    final pending = await _plugin.pendingNotificationRequests();
-    if (pending.any((request) => request.id == _testScheduledId)) return false;
-
-    await _plugin.show(
-      id: _testId,
-      title: NotificationCopy.testTitle,
-      body: NotificationCopy.testBodyImmediate,
-      notificationDetails: _details(
-        NotificationCopy.habitChannelId,
-        NotificationCopy.habitChannelName,
-        NotificationCopy.habitChannelDescription,
-      ),
-    );
-
-    // The same path — and the same exact-alarm fallback — the real reminders
-    // use, so a green self-check means the schedule works on this device.
-    return _scheduleWithFallback(
-      _testScheduledId,
-      (mode) => _plugin.zonedSchedule(
-        id: _testScheduledId,
-        title: NotificationCopy.testTitle,
-        body: NotificationCopy.testBodyDelayed,
-        scheduledDate: tz.TZDateTime.from(
-          DateTime.now().add(_testDelay),
-          tz.local,
-        ),
-        notificationDetails: _details(
-          NotificationCopy.evaluationChannelId,
-          NotificationCopy.evaluationChannelName,
-          NotificationCopy.evaluationChannelDescription,
-        ),
-        androidScheduleMode: mode,
-      ),
-    );
-  }
-
   /// Error code the Android plugin returns from `zonedSchedule` when
   /// `SCHEDULE_EXACT_ALARM` is not permitted on API 31+.
   static const String _exactAlarmsNotPermittedErrorCode =
@@ -434,10 +383,6 @@ class FlutterLocalNotificationService implements NotificationService {
   /// Error code the Android plugin returns from `initialize` when the
   /// `defaultIcon` drawable is not in the installed APK.
   static const String _invalidIconErrorCode = 'invalid_icon';
-
-  static const Duration _testDelay = Duration(seconds: 3);
-  static const int _testId = 8000;
-  static const int _testScheduledId = 8001;
 
   NotificationDetails _details(String id, String name, String description) {
     return NotificationDetails(

@@ -33,7 +33,7 @@ class AdatanApp extends StatelessWidget {
         notificationServiceProvider.overrideWithValue(notificationService),
       ],
       child: MaterialApp(
-        title: "'Adatan",
+        title: "'Adatan v2",
         debugShowCheckedModeBanner: false,
         theme: AppTheme.themeData,
         home: const _NotificationBootstrap(child: MainNavigation()),

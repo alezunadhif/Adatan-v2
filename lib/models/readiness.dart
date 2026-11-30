@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/theme/app_theme.dart';
+import '../core/constants/app_colors.dart';
 import '../core/formatting.dart';
+import '../core/theme/app_theme.dart';
 
 /// Readiness classification used by the Today hero and the History heatmap.
 ///
@@ -30,12 +31,15 @@ enum ReadinessBand {
       ? 'BELUM ADA HABIT'
       : '${label.toUpperCase()} READINESS';
 
-  /// Dot colour on the history heatmap: emerald, amber, muted red.
+  /// Dot colour on the history heatmap: emerald, amber, neutral slate.
+  ///
+  /// A day below 40% is *rest*, not failure, so it reads as a neutral slate
+  /// rather than a red alarm. [noData] never renders a dot at all.
   Color get dotColor => switch (this) {
-    optimal => AppTheme.primary,
-    recovery => AppTheme.tertiary,
-    rest => AppTheme.alert.withValues(alpha: 0.55),
-    noData => AppTheme.surfaceContainerHigh,
+    optimal => AppColors.success,
+    recovery => AppColors.warning,
+    rest => AppColors.textMuted,
+    noData => Colors.transparent,
   };
 
   /// Text colour for chips carrying this band.

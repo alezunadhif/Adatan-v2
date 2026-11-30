@@ -31,6 +31,7 @@ class HeatmapCell extends StatelessWidget {
     final fg = selected
         ? AppTheme.surfaceContainerLowest
         : AppTheme.onSurface;
+    final showDot = !isFuture && band != ReadinessBand.noData;
 
     return Semantics(
       button: !isFuture,
@@ -64,13 +65,19 @@ class HeatmapCell extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Container(
+                  // A future day, or a day with nothing scheduled, shows no
+                  // status dot: an empty day is not a failed day.
+                  SizedBox(
                     width: 6,
                     height: 6,
-                    decoration: BoxDecoration(
-                      color: band.dotColor,
-                      shape: BoxShape.circle,
-                    ),
+                    child: showDot
+                        ? DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: band.dotColor,
+                              shape: BoxShape.circle,
+                            ),
+                          )
+                        : null,
                   ),
                 ],
               ),
@@ -100,9 +107,9 @@ class HeatmapLegend extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          _entry(ReadinessBand.optimal.dotColor, '≥80% Optimal'),
-          _entry(ReadinessBand.recovery.dotColor, '40-79% Recovery'),
-          _entry(ReadinessBand.rest.dotColor, '<40% Rest'),
+          _entry(ReadinessBand.optimal.dotColor, '80–100% Hijau'),
+          _entry(ReadinessBand.recovery.dotColor, '40–79% Kuning'),
+          _entry(ReadinessBand.rest.dotColor, '<40% Abu'),
         ],
       ),
     );

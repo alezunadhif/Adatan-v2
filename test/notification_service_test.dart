@@ -512,64 +512,6 @@ void main() {
     expect(channel.where('pendingNotificationRequests'), isNotEmpty);
   });
 
-  test('the self-check fires one immediate and one scheduled notification',
-      () async {
-    final service = await initialised();
-    channel.calls.clear();
-
-    expect(await service.sendTestNotification(), isTrue);
-
-    // Immediate path proves permission + channel + sound + vibration.
-    final shown = channel
-        .where('show')
-        .map((c) => c.arguments as Map<Object?, Object?>)
-        .toList();
-    expect(shown.length, 1);
-    expect(shown.single['title'], "Tes Notifikasi • 'Adatan");
-
-    // Scheduled path proves the same code the real reminders use.
-    final scheduled = channel
-        .where('zonedSchedule')
-        .map((c) => c.arguments as Map<Object?, Object?>)
-        .toList();
-    expect(scheduled.length, 1);
-    final ps = scheduled.single['platformSpecifics']! as Map<Object?, Object?>;
-    expect(ps['scheduleMode'], 'exactAllowWhileIdle');
-    expect(ps['importance'], Importance.max.value);
-    expect(ps['playSound'], isTrue);
-    expect(ps['enableVibration'], isTrue);
-    expect(
-      ps['channelId'],
-      NotificationCopy.evaluationChannelId,
-      reason: 'the delayed one should exercise the second channel',
-    );
-  });
-
-  test('the self-check does not stack duplicates while one is pending',
-      () async {
-    final service = await initialised();
-    // Report the scheduled test notification as already pending.
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-      const MethodChannel('dexterous.com/flutter/local_notifications'),
-      (call) async {
-        channel.calls.add(call);
-        if (call.method == 'initialize') return true;
-        if (call.method == 'requestNotificationsPermission') return true;
-        if (call.method == 'requestExactAlarmsPermission') return true;
-        if (call.method == 'pendingNotificationRequests') {
-          return <Object?>[
-            <String, Object?>{'id': 8001},
-          ];
-        }
-        return null;
-      },
-    );
-
-    expect(await service.sendTestNotification(), isFalse);
-    expect(channel.where('show'), isEmpty);
-  });
-
   test('the no-op service never touches the channel', () async {
     channel.calls.clear();
     const service = NoopNotificationService();

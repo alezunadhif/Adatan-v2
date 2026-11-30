@@ -15,7 +15,6 @@ class SettingsBody extends ConsumerWidget {
     super.key,
     required this.onEditMilestone,
     required this.onPickEveningTime,
-    required this.onSendTestNotification,
     required this.onExportPlainJson,
     required this.onExportEncrypted,
     required this.onImportBackup,
@@ -27,7 +26,6 @@ class SettingsBody extends ConsumerWidget {
 
   final VoidCallback onEditMilestone;
   final VoidCallback onPickEveningTime;
-  final VoidCallback onSendTestNotification;
   final VoidCallback onExportPlainJson;
   final VoidCallback onExportEncrypted;
   final VoidCallback onImportBackup;
@@ -167,15 +165,6 @@ class SettingsBody extends ConsumerWidget {
             ),
             const Divider(height: 1),
             SettingsRow(
-              icon: Icons.send_outlined,
-              title: 'Tes Notifikasi Sekarang',
-              subtitle:
-                  'Kirim 1 notifikasi instan + 1 terjadwal (3 detik) untuk '
-                  'memastikan popup, suara, dan getar jalan',
-              onTap: onSendTestNotification,
-            ),
-            const Divider(height: 1),
-            SettingsRow(
               icon: Icons.badge_outlined,
               title: 'Status izin notifikasi',
               subtitle: permission == null
@@ -184,8 +173,6 @@ class SettingsBody extends ConsumerWidget {
                         '• Alarm tepat: ${permission.exactAlarmsGranted ? 'diizinkan' : 'ditolak'}\n'
                         'Pengingat jalan: ${permission.remindersExact ? NotificationCopy.scheduleModeExact : NotificationCopy.scheduleModeInexact}',
             ),
-            const Divider(height: 1),
-            const NotificationBatteryNote(),
           ],
         ),
         const SizedBox(height: AppTheme.spaceLg),

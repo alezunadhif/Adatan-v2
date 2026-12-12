@@ -215,17 +215,13 @@ tool/prepare_branding_assets.py    generator aset dari master logo
 
 ## Tangkapan layar
 
-_Tempat untuk tangkapan layar tiga tab (Today, History, Settings) dan satu empty state._
+_Tempat untuk tangkapan layar tiga tab (Today, History, Settings)._
 
 ```
-docs/screenshots/today.png      — command center: target, progres, ledger blok waktu
-docs/screenshots/history.png    — ringkasan bulan, insight titik rawan, kalender
-docs/screenshots/settings.png   — target, notifikasi, backup & restore
-docs/screenshots/empty.png      — empty state instalasi baru + 2 CTA
+docs/screenshots/adatan.png      — command center: target, progres, ledger blok waktu
+docs/screenshots/adatan.png    — ringkasan bulan, insight titik rawan, kalender
+docs/screenshots/adatan.png   — target, notifikasi, backup & restore
 ```
-
-Belum ada berkas gambar di repo ini: `docs/screenshots/` sengaja kosong sampai
-tangkapan diambil dari perangkat sungguhan.
 
 ## Memulai
 

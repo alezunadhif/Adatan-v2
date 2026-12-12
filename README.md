@@ -218,8 +218,8 @@ tool/prepare_branding_assets.py    generator aset dari master logo
 _Tempat untuk tangkapan layar tiga tab (Today, History, Settings)._
 
 ```
-docs/screenshots/adatan.png      — command center: target, progres, ledger blok waktu
-docs/screenshots/adatan.png    — ringkasan bulan, insight titik rawan, kalender
+docs/screenshots/adatan.png   — command center: target, progres, ledger blok waktu
+docs/screenshots/adatan.png   — ringkasan bulan, insight titik rawan, kalender
 docs/screenshots/adatan.png   — target, notifikasi, backup & restore
 ```
 
